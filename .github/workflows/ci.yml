@@ -76,11 +76,13 @@ jobs:
           maturin build --release --interpreter python
           pip install --force-reinstall target/wheels/bcr_cache-*.whl
       - name: Install experiment deps
-        run: pip install transformers psutil
+        # torch (cpu) is required by transformers' tokenizer import path.
+        run: pip install transformers psutil --extra-index-url https://download.pytorch.org/whl/cpu torch
       - name: Run Exp 1 (tiny)
         working-directory: experiments
         run: |
           # Use a small public tokenizer to keep CI quick.
+          mkdir -p results_ci
           python exp1_correctness_parity.py \
             --model-path Qwen/Qwen2.5-0.5B \
             --n-requests 50 \
