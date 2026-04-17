@@ -1,0 +1,33 @@
+# Rust
+target/
+Cargo.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+*.so
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build artifacts we don't want checked in
+bcr_cache/target/
+bcr_cache/python/bcr_cache/_native*.so
+
+# Local-only experiment artifacts — keep the headline JSON + CSV, drop the
+# heavyweight server-side logs that don't survive cleanly across runs.
+experiments/results/**/*_server.log
+experiments/results/**/*_bench.log
+experiments/results_ci/

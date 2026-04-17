@@ -1,0 +1,2 @@
+[BCR-memory-2] wall=0.01s  match p50=3.2us p99=5.4us  insert p50=6.0us p99=20.7us  hit_rate=97.89%
+[Reference (Python dict)] wall=0.02s  match p50=4.9us p99=9.9us  insert p50=10.6us p99=24.3us  hit_rate=97.89%

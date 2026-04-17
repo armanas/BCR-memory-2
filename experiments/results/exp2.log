@@ -1,0 +1,2 @@
+[exp2] duration=1800.0s  requests=8031876  rss_start=785.8MB  rss_final=785.9MB  pass=True
+wrote results/exp2_soak.png

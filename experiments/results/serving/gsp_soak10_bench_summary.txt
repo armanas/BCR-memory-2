@@ -1,0 +1,37 @@
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    4.0       
+Max request concurrency:                 not set   
+Successful requests:                     1200      
+Benchmark duration (s):                  316.98    
+Total input tokens:                      729678    
+Total input text tokens:                 729678    
+Total generated tokens:                  153600    
+Total generated tokens (retokenized):    152903    
+Request throughput (req/s):              3.79      
+Input token throughput (tok/s):          2301.99   
+Output token throughput (tok/s):         484.58    
+Peak output token throughput (tok/s):    921.00    
+Peak concurrent requests:                83        
+Total token throughput (tok/s):          2786.57   
+Concurrency:                             45.53     
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   12025.56  
+Median E2E Latency (ms):                 12046.76  
+P90 E2E Latency (ms):                    12921.13  
+P99 E2E Latency (ms):                    13805.95  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          192.34    
+Median TTFT (ms):                        188.01    
+P99 TTFT (ms):                           346.98    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          93.18     
+Median TPOT (ms):                        93.41     
+P99 TPOT (ms):                           107.24    
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           93.20     
+Median ITL (ms):                         70.75     
+P95 ITL (ms):                            209.39    
+P99 ITL (ms):                            290.37    
+Max ITL (ms):                            543.78    
+==================================================

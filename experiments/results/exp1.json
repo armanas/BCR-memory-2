@@ -1,0 +1,93 @@
+{
+  "model_path": "/home/armanas/models/Qwen2.5-7B-Instruct",
+  "block_size": 16,
+  "n_requests": 400,
+  "n_ops": 537,
+  "n_divergences": 0,
+  "first_divergence": null,
+  "hit_rate_bcr": 0.9015330188679245,
+  "hit_rate_ref": 0.9015330188679245,
+  "elapsed_sec": 0.9907550811767578,
+  "final_stats": {
+    "state_count": 150,
+    "live_state_count": 148,
+    "free_state_count": 2,
+    "state_liveness": 0.9866666666666667,
+    "active_edge_count": 147
+  },
+  "stats_snapshots": [
+    {
+      "i": 50,
+      "state_count": 48,
+      "live_state_count": 45,
+      "free_state_count": 3,
+      "state_liveness": 0.9375,
+      "active_edge_count": 44,
+      "edge_count": 93
+    },
+    {
+      "i": 100,
+      "state_count": 86,
+      "live_state_count": 85,
+      "free_state_count": 1,
+      "state_liveness": 0.9883720930232558,
+      "active_edge_count": 84,
+      "edge_count": 150
+    },
+    {
+      "i": 150,
+      "state_count": 104,
+      "live_state_count": 101,
+      "free_state_count": 3,
+      "state_liveness": 0.9711538461538461,
+      "active_edge_count": 100,
+      "edge_count": 190
+    },
+    {
+      "i": 200,
+      "state_count": 122,
+      "live_state_count": 120,
+      "free_state_count": 2,
+      "state_liveness": 0.9836065573770492,
+      "active_edge_count": 119,
+      "edge_count": 268
+    },
+    {
+      "i": 250,
+      "state_count": 136,
+      "live_state_count": 133,
+      "free_state_count": 3,
+      "state_liveness": 0.9779411764705882,
+      "active_edge_count": 132,
+      "edge_count": 319
+    },
+    {
+      "i": 300,
+      "state_count": 144,
+      "live_state_count": 141,
+      "free_state_count": 3,
+      "state_liveness": 0.9791666666666666,
+      "active_edge_count": 140,
+      "edge_count": 349
+    },
+    {
+      "i": 350,
+      "state_count": 150,
+      "live_state_count": 147,
+      "free_state_count": 3,
+      "state_liveness": 0.98,
+      "active_edge_count": 146,
+      "edge_count": 418
+    },
+    {
+      "i": 400,
+      "state_count": 150,
+      "live_state_count": 148,
+      "free_state_count": 2,
+      "state_liveness": 0.9866666666666667,
+      "active_edge_count": 147,
+      "edge_count": 419
+    }
+  ],
+  "pass": true
+}

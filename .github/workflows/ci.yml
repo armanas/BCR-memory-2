@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+  PYO3_USE_ABI3_FORWARD_COMPATIBILITY: "1"
+
+jobs:
+  rust:
+    name: cargo test (Rust core)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: bcr_cache
+      - name: cargo build
+        working-directory: bcr_cache
+        run: cargo build --release --no-default-features
+      - name: cargo test (lib)
+        working-directory: bcr_cache
+        run: cargo test --lib --no-default-features --verbose
+
+  python:
+    name: pytest (Python wrapper + regression)
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: bcr_cache
+      - name: Install maturin + pytest
+        run: pip install --upgrade pip && pip install maturin pytest
+      - name: Build wheel
+        working-directory: bcr_cache
+        run: maturin build --release --interpreter python
+      - name: Install wheel
+        working-directory: bcr_cache
+        run: pip install --force-reinstall target/wheels/bcr_cache-*.whl
+      - name: pytest
+        working-directory: bcr_cache
+        # Skip the 100k-block collision smoke test in CI (slow). Everything
+        # else including all v1-bug regressions runs.
+        run: pytest tests/ -v -k "not 128bit_hash_distinguishes"
+
+  # A stripped-down proof-of-life run for the tokenizer-only experiments.
+  # Skipped on PRs because it needs to download a tokenizer (~50 MB).
+  exp-smoke:
+    name: exp1 smoke (tokenizer-only)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build + install bcr_cache
+        working-directory: bcr_cache
+        run: |
+          pip install --upgrade pip maturin pytest
+          maturin build --release --interpreter python
+          pip install --force-reinstall target/wheels/bcr_cache-*.whl
+      - name: Install experiment deps
+        run: pip install transformers psutil
+      - name: Run Exp 1 (tiny)
+        working-directory: experiments
+        run: |
+          # Use a small public tokenizer to keep CI quick.
+          python exp1_correctness_parity.py \
+            --model-path Qwen/Qwen2.5-0.5B \
+            --n-requests 50 \
+            --output results_ci/exp1_smoke.json
+          python -c "
+          import json
+          d = json.load(open('results_ci/exp1_smoke.json'))
+          assert d['pass'], d
+          assert d['n_divergences'] == 0, d
+          print('OK:', d['n_requests'], 'req,',
+                d['n_ops'], 'ops,',
+                'hit_rate=%.2f%%' % (d['hit_rate_bcr']*100))
+          "
