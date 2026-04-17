@@ -1,6 +1,9 @@
 # BCR-memory-2
 
-A correctness-first Rust reimplementation of the [BCR-memory v1](../BCR-memory) prefix cache,
+[![CI](https://github.com/armanas/BCR-memory-2/actions/workflows/ci.yml/badge.svg)](https://github.com/armanas/BCR-memory-2/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
+
+A correctness-first Rust reimplementation of the BCR-memory v1 prefix cache,
 with regression tests for every bug we found in the original.
 
 **One-sentence summary.** The flat-array DFA idea is sound; the v1 implementation had four
